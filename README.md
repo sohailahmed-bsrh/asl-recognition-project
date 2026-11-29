@@ -1,115 +1,188 @@
-# American Sign Language (ASL) Alphabet & Gesture Recognition System
+# 🤟 Real-Time American Sign Language Recognition Using Deep Learning
 
-[![TensorFlow](https://img.shields.io/badge/Framework-TensorFlow%202.x-FF6F00.svg)](https://www.tensorflow.org/)
-[![OpenCV](https://img.shields.io/badge/Computer%20Vision-OpenCV%204.8-5C3EE8.svg)](https://opencv.org/)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-10B981.svg)](LICENSE)
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/sohailahmed-bsrh/myportfolio/main/assets/images/thumbnail/asl-recognition.jpeg" width="850" alt="ASL Recognition Preview" style="border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);"/>
-</div>
-
-## System Overview
-The **American Sign Language (ASL) Recognition System** is an assistive computer vision and deep learning platform designed to bridge communication barriers between the deaf and hard-of-hearing community and non-signers. Utilizing a custom Convolutional Neural Network (CNN) trained across thousands of hand gesture samples, the system translates real-time camera feeds into discrete alphabetical letters (A-Z) with high classification confidence.
+> A Deep Learning-based Computer Vision project that recognizes American Sign Language (ASL) hand gestures in real time using a webcam and converts them into readable text.
 
 ---
 
-## Architectural Workflow & Model Pipeline
+## 📌 Project Overview
 
-```mermaid
-flowchart LR
-    A[Live Camera Video Stream] --> B[Region-of-Interest ROI Hand Extraction]
-    B --> C[Grayscale Conversion & Histogram Equalization]
-    C --> D[Deep Convolutional Neural Network 4 Conv Blocks]
-    D --> E[Softmax Categorical Letter Probability]
-    E --> F[Real-Time Visual Overlay & Spoken Feedback]
+This project presents a **Real-Time American Sign Language (ASL) Recognition System** developed using **Deep Learning** and **Computer Vision**. A Convolutional Neural Network (CNN) model is trained on the ASL Alphabet Dataset to recognize hand gestures. The trained model is then integrated with a webcam to perform live gesture recognition and generate text in real time.
+
+The system aims to bridge communication gaps by providing an intelligent solution for recognizing sign language.
+
+---
+
+## ✨ Features
+
+- ✅ Real-time ASL gesture recognition
+- ✅ CNN-based Deep Learning model
+- ✅ Live webcam integration
+- ✅ Confidence score display
+- ✅ Sentence generation
+- ✅ Prediction panel
+- ✅ Automatic text generation
+- ✅ Fast and efficient prediction
+- ✅ User-friendly interface
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|------------|---------|
+| Python | Programming Language |
+| TensorFlow / Keras | Deep Learning Framework |
+| OpenCV | Computer Vision |
+| NumPy | Numerical Computing |
+| Matplotlib | Data Visualization |
+| VS Code | Development Environment |
+| Jupyter Notebook | Model Training |
+
+---
+
+## 📂 Project Structure
+
+```text
+ASL_Recognition_Project/
+│
+├── app.py
+├── asl_model.keras
+├── ASL_Alphabets.ipynb
+├── README.md
+└── requirements.txt
 ```
 
 ---
 
-## Verified Model Training & Prediction Screenshots
+## 🧠 Deep Learning Model
 
-<div align="center">
-  <table>
-    <tr>
-      <td width="50%" align="center">
-        <img src="Screenshots/accuracy.png" width="100%" alt="Model Training & Validation Accuracy"/>
-        <br/><b>Figure 1: Training & Validation Accuracy Across Epochs</b>
-      </td>
-      <td width="50%" align="center">
-        <img src="Screenshots/validation_loss.png" width="100%" alt="Model Validation Loss"/>
-        <br/><b>Figure 2: Categorical Cross-Entropy Loss Convergence</b>
-      </td>
-    </tr>
-    <tr>
-      <td width="50%" align="center">
-        <img src="Screenshots/predicted_B.png" width="100%" alt="Predicted Letter B"/>
-        <br/><b>Figure 3: Live Hand Pose Classification (Letter B)</b>
-      </td>
-      <td width="50%" align="center">
-        <img src="Screenshots/predicted_c.png" width="100%" alt="Predicted Letter C"/>
-        <br/><b>Figure 4: Live Hand Pose Classification (Letter C)</b>
-      </td>
-    </tr>
-  </table>
-</div>
+- Model Type: Convolutional Neural Network (CNN)
+- Framework: TensorFlow / Keras
+- Dataset: ASL Alphabet Dataset
+- Image Size: 224 × 224
+- Prediction: Multi-Class Classification
+- Output Classes:
+  - A–Z
+  - Space
+  - Delete
+  - Nothing
 
 ---
 
-## Neural Network Topology
+## 📸 Project Screenshots
 
-| Layer Type | Dimensions / Filters | Kernel Size | Activation | Output Dimension |
-|---|---|---|---|---|
-| Input Layer | 1 Channel Grayscale | - | - | (64, 64, 1) |
-| Conv2D + BatchNorm | 32 Filters | 3 x 3 | ReLU | (64, 64, 32) |
-| MaxPooling2D | Pool 2 x 2 | - | - | (32, 32, 32) |
-| Conv2D + BatchNorm | 64 Filters | 3 x 3 | ReLU | (32, 32, 64) |
-| MaxPooling2D | Pool 2 x 2 | - | - | (16, 16, 64) |
-| Conv2D + Dropout (0.25) | 128 Filters | 3 x 3 | ReLU | (16, 16, 128) |
-| Flatten & Dense | 256 Neurons | - | ReLU | (256,) |
-| Dropout (0.50) & Dense | 26 Alphabet Classes | - | Softmax | (26,) |
+### Model Training
+
+> *(![Model Trainig](Screenshots/model_training.png))*
 
 ---
 
-## Local Deployment & Execution
+### Validation Prediction
+
+> *(![accuracy](Screenshots/accuracy.png))*
+> *(![Validation Loss](Screenshots/validation_loss.png))*
+> *(![Classification Report](Screenshots/classification_f.png))*
+> *(![Image Prediction](Screenshots/test_random_pic_prediction.png))*
+
+---
+
+### Real-Time Webcam Prediction
+
+> *(![Test Webcameras](Screenshots/webcameras_test.png))*
+> *(![Predicted B](Screenshots/predicted_B.png))*
+> *(![Predicted C](Screenshots/predicted_c.png))*
+> *(![Predicted E](Screenshots/predicted_e.png))*
+> *([!Predicted R](Screenshots/predicted_R.png))*
+---
+
+## ⚙️ Installation
+
+Clone the repository.
+
+```
+git clone https://github.com/yourusername/ASL_Recognition_Project.git
+```
+
+Move into the project folder.
 
 ```bash
-git clone https://github.com/sohailahmed-bsrh/asl-recognition-project.git
-cd asl-recognition-project
-python -m venv venv
-venv\Scripts\activate
+cd ASL_Recognition_Project
+```
+
+Install the required libraries.
+
+```bash
 pip install -r requirements.txt
+```
+
+---
+
+## ▶️ Run the Project
+
+Execute the following command.
+
+```bash
 python app.py
 ```
 
 ---
 
-## Author & Engineering Profile
+## 📊 Dataset
 
-<div align="center">
-  <img src="https://avatars.githubusercontent.com/u/359389843?v=4" width="115" height="115" style="border-radius: 50%; border: 3px solid #FF6F00;" alt="Sohail Ahmed"/>
-  <br/>
-  <h3>Sohail Ahmed</h3>
-  <p><strong>AI Engineer | Machine Learning Specialist | Full-Stack AI Developer</strong></p>
-  <p>Specialized in computer vision pipelines, deep neural architectures, and scalable machine learning systems.</p>
+Dataset Used:
 
-  <p>
-    <a href="https://github.com/sohailahmed-bsrh" target="_blank">
-      <img src="https://img.shields.io/badge/GitHub-sohailahmed--bsrh-181717?style=flat-square&logo=github" alt="GitHub"/>
-    </a>
-    <a href="https://sohailahmed-bsrh.github.io/myportfolio/" target="_blank">
-      <img src="https://img.shields.io/badge/Portfolio-Live%20Website-0284C7?style=flat-square&logo=google-chrome&logoColor=white" alt="Portfolio"/>
-    </a>
-    <a href="https://wa.me/923295619719" target="_blank">
-      <img src="https://img.shields.io/badge/WhatsApp-%2B92%20329%205619719-25D366?style=flat-square&logo=whatsapp" alt="WhatsApp"/>
-    </a>
-    <a href="mailto:bsrh.tech@gmail.com">
-      <img src="https://img.shields.io/badge/Email-bsrh.tech%40gmail.com-EA4335?style=flat-square&logo=gmail" alt="Email"/>
-    </a>
-  </p>
-</div>
+**ASL Alphabet Dataset**
+
+https://www.kaggle.com/datasets/grassknoted/asl-alphabet
 
 ---
 
-### License
-This repository is licensed under the [MIT License](LICENSE) - free for educational, commercial, and research benchmarking.
+## 🚀 Future Improvements
+
+- MediaPipe Hand Tracking
+- Dynamic Gesture Recognition
+- Text-to-Speech
+- Speech-to-Text
+- Web Deployment
+- Android Application
+- Higher Accuracy
+- NLP-based Sentence Correction
+- Multi-language Support
+
+---
+
+## 👨‍💻 Author
+
+### Sohail Ahmed
+
+**Data Scientist | AI Engineer**
+
+🎓 BS Telecommunication Engineering
+
+🏫 Hazara University
+
+### Areas of Interest
+
+- Artificial Intelligence
+- Data Science
+- Machine Learning
+- Deep Learning
+- Computer Vision
+
+---
+
+## 📜 License
+
+This project is developed for educational and research purposes.
+
+---
+
+<div align="center">
+
+# ⭐ If you found this project useful, consider giving it a star on GitHub!
+
+### *"Artificial Intelligence is not just about building intelligent systems; it is about creating technologies that empower people and improve lives."*
+
+**Made with ❤️ by Sohail Ahmed**
+
+</div>
