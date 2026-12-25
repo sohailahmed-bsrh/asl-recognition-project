@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+*.h5
+*.keras
+!application/asl_model (3).keras
+*.weights
+*.tflite
+*.onnx
+*.pt
+.ipynb_checkpoints/

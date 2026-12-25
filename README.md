@@ -1,188 +1,102 @@
-# 🤟 Real-Time American Sign Language Recognition Using Deep Learning
-
-> A Deep Learning-based Computer Vision project that recognizes American Sign Language (ASL) hand gestures in real time using a webcam and converts them into readable text.
-
----
-
-## 📌 Project Overview
-
-This project presents a **Real-Time American Sign Language (ASL) Recognition System** developed using **Deep Learning** and **Computer Vision**. A Convolutional Neural Network (CNN) model is trained on the ASL Alphabet Dataset to recognize hand gestures. The trained model is then integrated with a webcam to perform live gesture recognition and generate text in real time.
-
-The system aims to bridge communication gaps by providing an intelligent solution for recognizing sign language.
-
----
-
-## ✨ Features
-
-- ✅ Real-time ASL gesture recognition
-- ✅ CNN-based Deep Learning model
-- ✅ Live webcam integration
-- ✅ Confidence score display
-- ✅ Sentence generation
-- ✅ Prediction panel
-- ✅ Automatic text generation
-- ✅ Fast and efficient prediction
-- ✅ User-friendly interface
-
----
-
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
-|------------|---------|
-| Python | Programming Language |
-| TensorFlow / Keras | Deep Learning Framework |
-| OpenCV | Computer Vision |
-| NumPy | Numerical Computing |
-| Matplotlib | Data Visualization |
-| VS Code | Development Environment |
-| Jupyter Notebook | Model Training |
-
----
-
-## 📂 Project Structure
-
-```text
-ASL_Recognition_Project/
-│
-├── app.py
-├── asl_model.keras
-├── ASL_Alphabets.ipynb
-├── README.md
-└── requirements.txt
-```
-
----
-
-## 🧠 Deep Learning Model
-
-- Model Type: Convolutional Neural Network (CNN)
-- Framework: TensorFlow / Keras
-- Dataset: ASL Alphabet Dataset
-- Image Size: 224 × 224
-- Prediction: Multi-Class Classification
-- Output Classes:
-  - A–Z
-  - Space
-  - Delete
-  - Nothing
-
----
-
-## 📸 Project Screenshots
-
-### Model Training
-
-> *(![Model Trainig](Screenshots/model_training.png))*
-
----
-
-### Validation Prediction
-
-> *(![accuracy](Screenshots/accuracy.png))*
-> *(![Validation Loss](Screenshots/validation_loss.png))*
-> *(![Classification Report](Screenshots/classification_f.png))*
-> *(![Image Prediction](Screenshots/test_random_pic_prediction.png))*
-
----
-
-### Real-Time Webcam Prediction
-
-> *(![Test Webcameras](Screenshots/webcameras_test.png))*
-> *(![Predicted B](Screenshots/predicted_B.png))*
-> *(![Predicted C](Screenshots/predicted_c.png))*
-> *(![Predicted E](Screenshots/predicted_e.png))*
-> *([!Predicted R](Screenshots/predicted_R.png))*
----
-
-## ⚙️ Installation
-
-Clone the repository.
-
-```
-git clone https://github.com/yourusername/ASL_Recognition_Project.git
-```
-
-Move into the project folder.
-
-```bash
-cd ASL_Recognition_Project
-```
-
-Install the required libraries.
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## ▶️ Run the Project
-
-Execute the following command.
-
-```bash
-python app.py
-```
-
----
-
-## 📊 Dataset
-
-Dataset Used:
-
-**ASL Alphabet Dataset**
-
-https://www.kaggle.com/datasets/grassknoted/asl-alphabet
-
----
-
-## 🚀 Future Improvements
-
-- MediaPipe Hand Tracking
-- Dynamic Gesture Recognition
-- Text-to-Speech
-- Speech-to-Text
-- Web Deployment
-- Android Application
-- Higher Accuracy
-- NLP-based Sentence Correction
-- Multi-language Support
-
----
-
-## 👨‍💻 Author
-
-### Sohail Ahmed
-
-**Data Scientist | AI Engineer**
-
-🎓 BS Telecommunication Engineering
-
-🏫 Hazara University
-
-### Areas of Interest
-
-- Artificial Intelligence
-- Data Science
-- Machine Learning
-- Deep Learning
-- Computer Vision
-
----
-
-## 📜 License
-
-This project is developed for educational and research purposes.
-
----
-
 <div align="center">
 
-# ⭐ If you found this project useful, consider giving it a star on GitHub!
+<img src="https://github.com/sohailahmed-bsrh.png" width="120" alt="Sohail Ahmed GitHub avatar" />
 
-### *"Artificial Intelligence is not just about building intelligent systems; it is about creating technologies that empower people and improve lives."*
+# American Sign Language Alphabet Recognition
 
-**Made with ❤️ by Sohail Ahmed**
+<img src="https://readme-typing-svg.herokuapp.com?font=Inter&weight=700&size=22&duration=2800&pause=900&color=4F46E5&center=true&vCenter=true&width=760&lines=Computer+Vision+%7C+Keras;Live+Webcam+Gesture+Classification;ASL+Alphabet+and+Text+Composition" alt="Animated project summary" />
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
+[![OpenCV](https://img.shields.io/badge/OpenCV-Webcam%20Inference-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
 
 </div>
+
+---
+
+## Project overview
+
+This project runs a trained Keras image classifier on a live webcam feed to recognize static ASL alphabet hand shapes. It overlays the current label and confidence on the camera preview and builds a short text string from stable predictions.
+
+The included application covers the alphabet plus the model labels `space`, `del`, and `nothing`. It is a learning and demonstration tool for static alphabet recognition; it does not translate continuous signing, facial expression, or ASL grammar.
+
+## What it does
+
+- Loads the saved Keras model and opens the default camera (`VideoCapture(0)`).
+- Mirrors the webcam image and classifies a 224 × 224 hand region of interest.
+- Shows the predicted label, confidence, and a short text buffer in an OpenCV window.
+- Adds a character after a stable prediction above 90% confidence; `space` and `del` edit the text buffer.
+- Includes a notebook, training and evaluation images, and the saved model artifact.
+
+## Project layout
+
+```text
+.
+├── application/
+│   ├── app.py                  # Webcam inference application
+│   ├── asl_model (3).keras     # Saved Keras classifier
+│   └── screenshots/            # Training and inference examples
+├── notebooks/
+│   └── ASL_Alphabets.ipynb     # Model exploration and training workflow
+├── app.py                      # Compatibility entry point
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><b>Training metrics</b><br><img src="application/screenshots/model_training.png" width="420" alt="Model training metrics" /></td>
+    <td align="center"><b>Validation accuracy</b><br><img src="application/screenshots/accuracy.png" width="420" alt="Validation accuracy" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Validation loss</b><br><img src="application/screenshots/validation_loss.png" width="420" alt="Validation loss" /></td>
+    <td align="center"><b>Live camera prediction</b><br><img src="application/screenshots/webcameras_test.png" width="420" alt="Webcam prediction example" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Example letter prediction</b><br><img src="application/screenshots/predicted_B.png" width="420" alt="Predicted B sign" /></td>
+    <td align="center"><b>Classification report</b><br><img src="application/screenshots/classification_f.png" width="420" alt="Classification report" /></td>
+  </tr>
+</table>
+
+## Run locally
+
+Use Python 3.10 or newer and connect a webcam before launching the app.
+
+```bash
+git clone https://github.com/sohailahmed-bsrh/asl-recognition-project.git
+cd asl-recognition-project
+python -m venv .venv
+```
+
+Activate the environment, then install the dependencies and start the app:
+
+```bash
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python application/app.py
+```
+
+The root `app.py` remains available as a compatibility entry point for existing launch configurations.
+
+### Controls
+
+| Key | Action |
+| --- | --- |
+| `C` | Clear the composed text |
+| `Q` | Close the camera windows and quit |
+
+If the camera does not open, close other apps using it or update `cv2.VideoCapture(0)` in `application/app.py` to the camera index available on your machine.
+
+## Dataset and notebook
+
+The notebook documents the project workflow. The referenced ASL Alphabet dataset is available from [Kaggle](https://www.kaggle.com/datasets/grassknoted/asl-alphabet); review its terms before using the data in another project.
+
+## Author
+
+**Sohail Ahmed** · AI and Data Science
+
+[Portfolio](https://sohail.devsil.com) · [GitHub](https://github.com/sohailahmed-bsrh) · [LinkedIn](https://linkedin.com/in/sohail-ahmed-dev)
